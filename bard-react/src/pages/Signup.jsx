@@ -9,6 +9,7 @@ export default function Signup() {
   const [username, setUsername] = useState('')
   const [email, setEmail]     = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError]     = useState('')
   const [loading, setLoading] = useState(false)
   const [registrationResult, setRegistrationResult] = useState(null)
@@ -100,11 +101,22 @@ export default function Signup() {
               value={username} onChange={e => setUsername(e.target.value.replace(/[^a-zA-Z0-9_]/g, ''))} />
             <input className="input-field" type="email"    placeholder="Email" required value={email} onChange={e => setEmail(e.target.value)} />
             <div>
-              <input className="input-field" type="password"
-                placeholder="Password"
-                required
-                value={password}
-                onChange={e => setPassword(e.target.value)} />
+              <div className="password-field-wrap">
+                <input className="input-field" type={showPassword ? 'text' : 'password'}
+                  placeholder="Password"
+                  required
+                  autoComplete="new-password"
+                  value={password}
+                  onChange={e => setPassword(e.target.value)} />
+                <button
+                  className="password-visibility-toggle"
+                  type="button"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  onClick={() => setShowPassword(value => !value)}
+                >
+                  {showPassword ? 'Hide' : 'Show'}
+                </button>
+              </div>
               <p style={{ fontSize: '0.7rem', color: '#9CA3AF', marginTop: '0.25rem' }}>Min 8 chars, must include a letter and a number</p>
             </div>
 
