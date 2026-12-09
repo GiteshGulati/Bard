@@ -101,9 +101,9 @@ export default function Navbar() {
       {/* Mobile menu */}
       {menuOpen && (
         <div style={{ borderTop: '1px solid rgba(0,0,0,0.1)', padding: '1rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.875rem', background: '#F2EBE1' }}>
-          <Link to="/"          onClick={() => setMenuOpen(false)}>Home</Link>
-          <Link to="/blogs"     onClick={() => setMenuOpen(false)} style={{ fontWeight: 700 }}>Blog</Link>
-          <Link to="/following" onClick={() => setMenuOpen(false)}>Following</Link>
+          <NavLink to="/"          className="mobile-nav-link" onClick={() => setMenuOpen(false)}>Home</NavLink>
+          <NavLink to="/blogs"     className="mobile-nav-link" onClick={() => setMenuOpen(false)}>Blog</NavLink>
+          <NavLink to="/following" className="mobile-nav-link" onClick={() => setMenuOpen(false)}>Following</NavLink>
           <a href="/#about" onClick={(e) => { handleAboutClick(e); setMenuOpen(false) }}>About</a>
           {!user ? (
             <>
@@ -115,11 +115,11 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <Link to="/post"     onClick={() => setMenuOpen(false)}>Post</Link>
-              <Link to="/profile"  onClick={() => setMenuOpen(false)}>Profile</Link>
-              <Link to="/bookmarks" onClick={() => setMenuOpen(false)}>Saved stories</Link>
-              <Link to="/notifications" onClick={() => setMenuOpen(false)}>Notifications</Link>
-              {user.role === 'admin' && <Link to="/admin/reports" onClick={() => setMenuOpen(false)}>Moderation</Link>}
+              <NavLink to="/post" className="mobile-nav-link" onClick={() => setMenuOpen(false)}>Post</NavLink>
+              <NavLink to="/profile" className="mobile-nav-link" onClick={() => setMenuOpen(false)}>Profile</NavLink>
+              <NavLink to="/bookmarks" className="mobile-nav-link" onClick={() => setMenuOpen(false)}>Saved stories</NavLink>
+              <NavLink to="/notifications" className="mobile-nav-link" onClick={() => setMenuOpen(false)}>Notifications</NavLink>
+              {user.role === 'admin' && <NavLink to="/admin/reports" className="mobile-nav-link" onClick={() => setMenuOpen(false)}>Moderation</NavLink>}
               <button onClick={() => { handleLogout(); setMenuOpen(false) }} style={{ textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', fontSize: '0.875rem' }}>Log Out</button>
             </>
           )}
