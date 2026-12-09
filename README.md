@@ -96,3 +96,5 @@ New accounts must verify their email before they can create, edit, or delete art
 Run `npm run email:verify` to check SMTP connectivity without sending a message. `npm run email:send-test` also sends a test message to the configured SMTP account. Both commands report sanitized status only.
 
 API and UI verification commands are `npm test` and `npm run build`. Tests use MongoDB Memory Server; its MongoDB binary may need network access the first time. SMTP can be Checked with `npm run email:verify` and a real test message sent to the configured SMTP account with `npm run email:send-test`.
+
+<!-- note -->
