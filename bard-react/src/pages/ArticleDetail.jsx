@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { blogs as blogsApi, comments as commentsApi, social as socialApi } from '../api'
 import { useAuth } from '../context/authState'
@@ -23,6 +23,8 @@ export default function ArticleDetail({ byId = false }) {
   const [parentId, setParentId] = useState(null)
   const [shareMessage, setShareMessage] = useState('')
   const [retry, setRetry] = useState(0)
+  const [showBackToTop, setShowBackToTop] = useState(false)
+  const articleScrollRef = useRef(null)
   const requestKey = `${byId ? params.id : params.slug}:${retry}`
   const loading = loadedRequest !== requestKey
   const returnTo = typeof location.state?.from === 'string' && location.state.from.startsWith('/') ? location.state.from : '/blogs'
@@ -131,7 +133,14 @@ export default function ArticleDetail({ byId = false }) {
     <div className="post-overlay open" onKeyDown={event => event.key === 'Escape' && navigate(returnTo)}>
       <div className="overlay-side overlay-bg-left" style={{ backgroundImage: blog.coverImageUrl ? `url('${blog.coverImageUrl}')` : undefined }} />
       <div className="overlay-side overlay-bg-right" style={{ backgroundImage: blog.coverImageUrl ? `url('${blog.coverImageUrl}')` : undefined }} />
-      <article className="overlay-scroll">
+      <article
+        className="overlay-scroll"
+        ref={articleScrollRef}
+        onScroll={event => {
+          const shouldShow = event.currentTarget.scrollTop > 400
+          setShowBackToTop(current => current === shouldShow ? current : shouldShow)
+        }}
+      >
         <button className="overlay-close" type="button" onClick={() => navigate(returnTo)}>
           <svg width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" /></svg>
           Back to posts
@@ -193,6 +202,19 @@ export default function ArticleDetail({ byId = false }) {
       </section>
         {!!related.length && <section className="ov-recent"><div className="ov-recent-header"><h2 className="ov-section-title">Related Stories</h2><Link to="/blogs" className="ov-see-all">See all →</Link></div><div className="ov-recent-grid">{related.map(item => <Link key={item.id} to={item.status === 'draft' ? `/article/id/${item.id}` : `/article/${encodeURIComponent(item.slug)}`} className="ov-recent-card" style={{ color: 'inherit', textDecoration: 'none' }}>{item.coverImageUrl ? <ArticleCoverImage className="ov-recent-img" src={item.coverImageUrl} /> : <div className="ov-recent-img" style={{ background: '#5C7A6E', display: 'grid', placeItems: 'center', color: '#fff' }}>BARD</div>}<p className="ov-recent-title">{item.title}</p><p className="ov-recent-meta">{item.publishedAt ? new Date(item.publishedAt).toLocaleDateString() : ''} · {item.readingTimeMinutes || 1} min read</p></Link>)}</div></section>}
       </article>
+      {showBackToTop && (
+        <button
+          className="article-back-to-top"
+          type="button"
+          aria-label="Back to top"
+          onClick={() => articleScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' })}
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M12 19V5m-7 7 7-7 7 7" />
+          </svg>
+          <span className="article-back-to-top-label" aria-hidden="true">Back to top</span>
+        </button>
+      )}
     </div>
   )
 }
