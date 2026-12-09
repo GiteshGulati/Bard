@@ -97,4 +97,4 @@ Run `npm run email:verify` to check SMTP connectivity without sending a message.
 
 API and UI verification commands are `npm test` and `npm run build`. Tests use MongoDB Memory Server; its MongoDB binary may need network access the first time. SMTP can be Checked with `npm run email:verify` and a real test message sent to the configured SMTP account with `npm run email:send-test`.
 
-<!-- project notes -->
+<!-- note -->
